@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Şube Satış &amp; Envanter Paneli</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">OOP</div>
+        <div>
+          <h1>Şube Envanter</h1>
+          <span>Java + MySQL Panel</span>
+        </div>
+      </div>
+
+      <div class="filter-box">
+        <label for="subeFiltre">Aktif Şube Filtresi</label>
+        <select id="subeFiltre">
+          <option value="all">Tüm Şubeler</option>
+        </select>
+      </div>
+
+      <div class="oop-info-card">
+        <h3>OOP Kuralları</h3>
+        <ul>
+          <li><strong>Urun:</strong> Soyut üst sınıf</li>
+          <li><strong>ElektronikUrun:</strong> %20 KDV</li>
+          <li><strong>GidaUrun:</strong> %1 KDV + 5+ adet %10 indirim</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2>Envanter ve Satış Yönetimi</h2>
+          <p>Şube bazlı stok takibi ve dinamik fiyat hesaplama</p>
+        </div>
+        <button id="yenileBtn" class="btn btn-ghost">Yenile</button>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span>Toplam Ürün Çeşidi</span>
+          <strong id="statUrunSayisi">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Toplam Stok Adedi</span>
+          <strong id="statStokAdedi">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Toplam Ciro (Son Satışlar)</span>
+          <strong id="statCiro">0.00 ₺</strong>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <h3>Yeni Ürün Ekle</h3>
+        <form id="urunForm" class="form-grid">
+          <div class="field">
+            <label for="urunSube">Şube</label>
+            <select id="urunSube" required></select>
+          </div>
+          <div class="field">
+            <label for="urunKategori">Kategori (OOP Sınıfı)</label>
+            <select id="urunKategori">
+              <option value="ELEKTRONIK">ElektronikUrun</option>
+              <option value="GIDA">GidaUrun</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="urunAd">Ürün Adı</label>
+            <input type="text" id="urunAd" placeholder="Örn: Mekanik Klavye" required />
+          </div>
+          <div class="field">
+            <label for="urunFiyat">Birim Fiyat (₺)</label>
+            <input type="number" id="urunFiyat" step="0.01" min="1" placeholder="1500" required />
+          </div>
+          <div class="field">
+            <label for="urunStok">Stok Adedi</label>
+            <input type="number" id="urunStok" min="0" value="10" required />
+          </div>
+          <div class="field" id="garantiAlani">
+            <label for="urunGaranti">Garanti Süresi (Ay)</label>
+            <input type="number" id="urunGaranti" min="1" value="24" />
+          </div>
+          <div class="field hidden" id="sktAlani">
+            <label for="urunSkt">Son Kullanma Tarihi</label>
+            <input type="date" id="urunSkt" value="2027-12-31" />
+          </div>
+          <div class="field actions">
+            <button type="submit" class="btn btn-primary">Ürünü Kaydet</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel-card">
+        <h3>Ürün Envanteri ve Hızlı Satış</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ürün</th>
+                <th>Şube</th>
+                <th>Kategori</th>
+                <th>OOP Özelliği</th>
+                <th>Birim Fiyat</th>
+                <th>Stok</th>
+                <th>Satış İşlemi</th>
+              </tr>
+            </thead>
+            <tbody id="urunTabloBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <h3>Son Satış Hareketleri</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Ürün</th>
+                <th>Şube</th>
+                <th>Adet</th>
+                <th>Hesaplanan Tutar</th>
+                <th>Tarih</th>
+              </tr>
+            </thead>
+            <tbody id="satisTabloBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
