@@ -1,18 +1,22 @@
-## Getting Started
+# Şube Satış ve Envanter Takip Sistemi (Java OOP + MySQL)
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Çok şubeli ürün envanteri ve satış süreçlerini Nesne Yönelimli Programlama (OOP) prensipleri ve MySQL (JDBC) ile yöneten web arayüzlü (`localhost:8080`) Java uygulaması.
 
-## Folder Structure
+## Proje Yapısı
+* `src/model`: `Sube`, `Urun` (abstract), `ElektronikUrun`, `GidaUrun`
+* `src/db`: `Baglanti` (JDBC bağlantı yönetimi)
+* `src/app`: `SunucuApp` (`HttpServer` REST uçları ve statik arayüz sunumu)
+* `web`: `index.html`, `style.css`, `app.js`
+* `lib`: MySQL Connector/J sürücüsü
 
-The workspace contains two folders by default, where:
+## OOP Kuralları
+* **ElektronikUrun:** Garanti süresi (`garantiAy`) ve `%20` KDV hesaplama kuralı.
+* **GidaUrun:** Son kullanma tarihi (`sonKullanmaTarihi`), `%1` KDV ve `5` adet ve üzeri alımlarda `%10` indirim kuralı.
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
-
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
-
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
-
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+## Çalıştırma
+1. `sube_envanter_db` veritabanında `subeler`, `urunler` ve `satislar` tablolarını hazırla.
+2. `src/db/Baglanti.java` içindeki bağlantı bilgilerini kontrol et.
+3. Terminalde derleyip çalıştır:
+   ```cmd
+   javac -cp "lib/*" -d bin src/model/*.java src/db/Baglanti.java src/app/SunucuApp.java
+   java -cp "bin;lib/*" app.SunucuApp
